@@ -35,8 +35,7 @@ Robot dua roda adalah sistem *inverted pendulum*: pusat massanya berada di atas 
 | Adapter terminal ESP | Adapter/terminal screw untuk ESP32 38 pin | 1 | Rp19,850 | Rp19,850 |
 | Sensor IMU | MPU6500 (I2C) | 1 | Rp32,000 | Rp32,000 |
 | Motor driver | L293D mini dual H-bridge | 1 | Rp28,500 | Rp28,500 |
-| Motor DC | TT gearmotor 1:48 | 2 | [ISI] | [ISI] |
-| Roda | Diameter 65 mm | 2 | [ISI] | [ISI] |
+| Motor DC + Roda | TT gearmotor 1:48 + Roda 65 mm | 1 set | Rp26,000 | Rp26,000 |
 | Baterai | 18650, disusun 2S (7,4 V) + holder | 2 | Rp7,000 | Rp14,000 |
 | Regulator | LM2596 step-down, diset 5 V | 1 | Rp30,000 | Rp30,000 |
 | Kapasitor | 1000 µF | 1 | Rp2,000 | Rp2,000 |
@@ -239,30 +238,8 @@ Perintah teks (USB Serial Monitor 115200 atau `POST /command`):
 Karakter gerak satu huruf kompatibel dengan aplikasi *Arduino Bluetooth RC Car* (`F/B/L/R/G/I/H/J`, `S/D`, `0..9`, `q`) hanya diterima lewat USB Serial.
 
 ## 6. Hasil Pengujian & Data Eksperimen
+### 6.1 Grafik Serial Plotter
 
-### 6.1 Uji Performa
-
-| Percobaan | Parameter (Kp / Ki / Kd / setpoint) | Jarak (m) | Waktu (s) | Kecepatan rata-rata (m/s) | Status | Catatan |
-|---|---|---|---|---|---|---|
-| 1 | 15 / 0 / 0 / 0 | – | – | – | Tidak stabil | Motor terlalu aktif, tidak ada peredaman |
-| 2 | 30 / 0 / 1,2 / 0 | – | – | – | Jatuh | Ngeluyur lalu jatuh |
-| 3 | 40 / 0 / 1,8 / 1,0 | – | – | – | Jatuh | Jatuh ke sisi sudut negatif |
-| 4 | 40 / 0 / 1,2 / -0,15 | – | – | – | Jatuh | Jatuh ke sisi sudut positif |
-| 5 | 35 / 120 / 1,2 / -0,1 | – | – | – | Berhasil berdiri | Tidak jatuh, tetapi masih berpindah-pindah |
-| 6 | 35 / 120 / 1,2 / -0,1 + trim otomatis 0,6 | – | – | – | Berhasil berdiri | Lebih jarang berpindah, belum diam sempurna |
-| 7 (lintasan) | [ISI] | [ISI] | [ISI] | [ISI] | [ISI: berhasil/jatuh] | [ISI] |
-| 8 (lintasan) | [ISI] | [ISI] | [ISI] | [ISI] | [ISI] | [ISI] |
-| 9 (lintasan) | [ISI] | [ISI] | [ISI] | [ISI] | [ISI] | [ISI] |
-| 10 (lintasan) | [ISI] | [ISI] | [ISI] | [ISI] | [ISI] | [ISI] |
-
-Percobaan 1 sampai 6 adalah uji keseimbangan di tempat dengan PID dasar (sebelum estimator kecepatan ditambahkan), sehingga jarak dan waktu tidak diukur ("–"). Percobaan lintasan memakai firmware H1 Hybrid dengan parameter pada Bagian 5.4 (Kp 56 / Ki 20 / Kd 1,0 / setpoint -0,60°) bila tidak dicatat lain. Kecepatan rata-rata = jarak ÷ waktu. Panjang lintasan uji: [ISI: panjang lintasan (m)].
-
-**Hasil keseimbangan dasar:**
-- **Berdiri:** sudah mampu berdiri tanpa jatuh.
-- **Diam di tempat:** belum sempurna, robot masih merayap maju-mundur karena tidak memakai encoder.
-- **Bergerak:** [ISI: sudah/belum stabil saat maju, mundur, dan belok]
-
-**Ringkasan lintasan:** jarak terjauh [ISI] m, kecepatan rata-rata [ISI] m/s, tingkat keberhasilan [ISI] dari [ISI] percobaan.
 
 ## 7. Analisis Kendala & Evaluasi
 
