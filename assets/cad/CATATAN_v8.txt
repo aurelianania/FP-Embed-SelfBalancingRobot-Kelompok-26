@@ -1,0 +1,4 @@
+v8 - slot zip-tie 20 x 3.8 mm (ujung membulat, ukuran sama dengan slot tali lama di Tier 3), panjang searah sumbu roda (x).
+Tier 3: 6 slot, pasangan di y = +-23, x = -22, 0, +22 (untuk holder selebar sekitar 40 mm, tali melingkar searah y).
+Tier 1: 4 slot, x = -44 dan +23, y = +-26.   Tier 2: 4 slot, x = -27 dan +1, y = +-31.
+Semua slot min. 3 mm dari lubang/tepi/slot lain dan 7.5 mm dari standoff. Dibuat dari pelat v5.
