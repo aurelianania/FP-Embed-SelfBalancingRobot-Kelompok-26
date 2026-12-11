@@ -58,8 +58,6 @@ flowchart LR
 
 ![Skematik wiring](assets/wiring.png)
 
-Satu kapasitor 1000 µF dipasang pada terminal daya dan GND driver L293D.
-
 ### 4.3 Power Management
 
 | Jalur | Sumber | Tegangan | Beban |
