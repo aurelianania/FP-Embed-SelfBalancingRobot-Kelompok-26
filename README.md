@@ -269,3 +269,4 @@ Karakter gerak satu huruf kompatibel dengan aplikasi *Arduino Bluetooth RC Car* 
 
 
 **Video demo:** https://drive.google.com/file/d/1pZUx1h7J1PZ2na-ulp-rkv0U4IxLZV0D/view?usp=drivesdk
+**Foto Robot:** ![Self Balancing Robot Kelompok 26](assets/foto_sbr26.png)
