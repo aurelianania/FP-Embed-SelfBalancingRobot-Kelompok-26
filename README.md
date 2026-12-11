@@ -63,7 +63,7 @@ flowchart LR
 
 ### 4.2 Skematik Wiring
 
-![Skematik wiring](assets/wiring.png)
+![Skematik wiring](assets/wiring_sbr26.jpg)
 
 ### 4.3 Power Management
 
