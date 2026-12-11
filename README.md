@@ -3,7 +3,7 @@
 ## 1. Judul & Identitas Kelompok
 
 **Proyek:** Self-Balancing Robot, Final Project Praktikum Sistem Tertanam 2026/2027
-**Kelompok:** [ISI: nomor kelompok]
+**Kelompok:** 26
 
 | No | Nama Lengkap | NRP |
 |---|---|---|
@@ -43,7 +43,7 @@ Robot dua roda adalah sistem *inverted pendulum*: pusat massanya berada di atas 
 | Mur | Mur Stainless Steel M3 | 40 | Rp650 | Rp26,000 |
 | Baut | Baut 12 mm | 1 pack | Rp12,000 | Rp12,000 |
 | Baut | Baut 25 mm | 10 | Rp374 | Rp3,740 |
-| **Total biaya riil** | | | | **[ISI]** |
+| **Total biaya riil** | | | | **Rp359,090** |
 
 ## 4. Arsitektur Sistem & Wiring Diagram
 
@@ -237,11 +237,9 @@ Perintah teks (USB Serial Monitor 115200 atau `POST /command`):
 
 Karakter gerak satu huruf kompatibel dengan aplikasi *Arduino Bluetooth RC Car* (`F/B/L/R/G/I/H/J`, `S/D`, `0..9`, `q`) hanya diterima lewat USB Serial.
 
-## 6. Hasil Pengujian & Data Eksperimen
-### 6.1 Grafik Serial Plotter
 
 
-## 7. Analisis Kendala & Evaluasi
+## 6. Analisis Kendala & Evaluasi
 
 | Kendala | Penyebab | Solusi |
 |---|---|---|
@@ -261,7 +259,7 @@ Karakter gerak satu huruf kompatibel dengan aplikasi *Arduino Bluetooth RC Car* 
 
 **Evaluasi:** pada sudut besar, output PWM sering mencapai batas 255, sehingga kemampuan pemulihan dibatasi oleh motor dan catu daya. Estimator kecepatan berbasis model hanya perkiraan, sehingga robot belum bisa diam presisi di satu titik. Pengembangan berikutnya: motor ber-encoder untuk kontrol posisi dan kecepatan, serta driver motor dengan drop tegangan lebih kecil (MOSFET).
 
-## 8. Kesimpulan & Video Demonstrasi
+## 7. Kesimpulan & Video Demonstrasi
 
 - Complementary filter dengan gerbang akselerometer dan kontrol H1 Hybrid (PID sudut + estimator kecepatan roda + auto-trim) pada ESP32 (200 Hz) berhasil membuat robot berdiri seimbang.
 - Arah motor, setpoint (-0,60°), deadzone yang disetel per motor, dan peredam kecepatan `Kv` adalah faktor yang paling menentukan.
