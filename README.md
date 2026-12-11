@@ -7,7 +7,7 @@
 
 | No | Nama Lengkap | NRP |
 |---|---|---|
-| 1 | Nania Aurelia Dewi Cahyani | 5024241059 |
+| 1 | Nania Aurelia Dewi Cahyani | 502421059 |
 | 2 | Anisa Hasna Mufida | 5024241071 |
 | 3 | Vinsen Dwi Putra | 5024241094 |
 
@@ -28,12 +28,12 @@ Robot dua roda adalah sistem *inverted pendulum*: pusat massanya berada di atas 
 |---|---|---|---|---|
 | Mikrokontroler | ESP32 NodeMCU (38 pin) + adapter terminal | 1 | [ISI] | [ISI] |
 | Sensor IMU | MPU6500 (I2C) | 1 | [ISI] | [ISI] |
-| Motor driver | L298N dual H-bridge | 1 | [ISI] | [ISI] |
+| Motor driver | L293D dual H-bridge | 1 | [ISI] | [ISI] |
 | Motor DC | TT gearmotor 1:48 | 2 | [ISI] | [ISI] |
 | Roda | Diameter 65 mm | 2 | [ISI] | [ISI] |
 | Baterai | 18650, disusun 2S (7,4 V) + holder | 2 | [ISI] | [ISI] |
 | Regulator | LM2596 step-down, diset 5 V | 1 | [ISI] | [ISI] |
-| Kapasitor | 470–1000 µF | 2 | [ISI] | [ISI] |
+| Kapasitor | 1000 µF | 1 | [ISI] | [ISI] |
 | Sasis | Rangka 3 tingkat, cetak 3D + bracket motor | 1 set | [ISI] | [ISI] |
 | Lain-lain | Kabel, zip tie, baut, spacer | – | [ISI] | [ISI] |
 | **Total** | | | | **[ISI]** |
@@ -49,44 +49,49 @@ flowchart LR
     subgraph ESP["ESP32, loop 200 Hz"]
         F["Complementary filter"] --> C["PID + trim otomatis"]
     end
-    C -->|PWM| D["L298N"]
+    C -->|PWM| D["L293D"]
     D --> M["2 motor TT + roda"]
     M -->|badan robot bergerak| IMU
 ```
 
-### 4.2 Wiring dan Power Management
+### 4.2 Skematik Wiring
 
-```mermaid
-flowchart LR
-    BAT["Baterai 2S 7,4 V"] -->|daya motor| L298["L298N (VS)"]
-    BAT --> BUCK["LM2596, output 5 V"]
-    BUCK -->|daya logika| ESP["ESP32 (5V)"]
-    BUCK -->|"+5V logika"| L298
-    ESP -->|3V3| IMU["MPU6500"]
-    ESP -->|"SDA 32, SCL 33"| IMU
-    ESP -->|"GPIO 26, 27, 14, 13"| L298
-    L298 --> ML["Motor 1"]
-    L298 --> MR["Motor 2"]
-```
+![Skematik wiring](assets/wiring.png)
 
-Daya motor diambil langsung dari baterai, sedangkan daya logika (ESP32) melalui regulator LM2596 agar lonjakan arus motor tidak mengganggu mikrokontroler. Seluruh GND disatukan. Jumper ENA dan ENB pada L298N terpasang, sehingga kecepatan diatur dengan PWM pada pin IN.
+Satu kapasitor 1000 µF dipasang pada terminal daya dan GND driver L293D.
+
+### 4.3 Power Management
+
+| Jalur | Sumber | Tegangan | Beban |
+|---|---|---|---|
+| Daya motor | Baterai 2S langsung | 7,4 V (penuh 8,4 V) | L293D (daya motor), motor |
+| Daya logika | Output LM2596 | 5,0 V | ESP32, logika L293D |
+| Daya sensor | Regulator onboard ESP32 | 3,3 V | MPU6500 |
+
+Daya motor dan logika dipisah agar lonjakan arus serta penurunan tegangan akibat motor tidak mudah membuat ESP32 *reset* atau mengganggu pembacaan sensor. Semua GND disatukan agar sinyal punya referensi yang sama.
 
 **Catatan keselamatan:** jangan menghubungkan USB selagi baterai menyuplai pin 5V ESP32.
 
-### 4.3 Tabel Pinout
+### 4.4 Tabel Pinout
 
-| Pin ESP32 | Terhubung ke | Fungsi |
+| Dari | Ke | Fungsi |
 |---|---|---|
-| GPIO 32 | MPU6500 SDA | Data I2C |
-| GPIO 33 | MPU6500 SCL | Clock I2C |
-| 3V3 | MPU6500 VCC | Daya sensor |
-| GND | MPU6500 AD0 | Alamat I2C 0x68 |
-| GPIO 26 | L298N IN1 | Motor 1 |
-| GPIO 27 | L298N IN2 | Motor 1 |
-| GPIO 14 | L298N IN3 | Motor 2 |
-| GPIO 13 | L298N IN4 | Motor 2 |
-| 5V / VIN | LM2596 output | Daya ESP32 |
-| GND | Common ground | Referensi |
+| Baterai (+) | LM2596 IN+ dan L293D VCC motor | Sumber daya |
+| Baterai (−) | GND bersama | Referensi |
+| LM2596 OUT+ | ESP32 5V/VIN dan L293D +5V | Daya logika |
+| LM2596 IN−/OUT− | GND bersama | Referensi |
+| ESP32 3V3 | MPU6500 VCC | Daya sensor |
+| ESP32 GND | GND bersama | Referensi |
+| ESP32 GPIO32 | MPU6500 SDA | Data I2C |
+| ESP32 GPIO33 | MPU6500 SCL | Clock I2C |
+| MPU6500 GND, AD0 | GND bersama | Referensi, alamat 0x68 |
+| ESP32 GPIO26 | L293D IN1 | Motor 1 |
+| ESP32 GPIO27 | L293D IN2 | Motor 1 |
+| ESP32 GPIO14 | L293D IN3 | Motor 2 |
+| ESP32 GPIO13 | L293D IN4 | Motor 2 |
+| L293D GND | GND bersama | Referensi |
+| L293D OUT1, OUT2 | Motor 1 | Output motor |
+| L293D OUT3, OUT4 | Motor 2 | Output motor |
 
 ## 5. Implementasi Metode
 
