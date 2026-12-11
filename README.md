@@ -7,7 +7,7 @@
 
 | No | Nama Lengkap | NRP |
 |---|---|---|
-| 1 | Nania Aurelia Dewi Cahyani | 502421059 |
+| 1 | Nania Aurelia Dewi Cahyani | 5024241059 |
 | 2 | Anisa Hasna Mufida | 5024241071 |
 | 3 | Vinsen Dwi Putra | 5024241094 |
 
