@@ -39,7 +39,7 @@ Robot dua roda adalah sistem *inverted pendulum*: pusat massanya berada di atas 
 | Baterai | 18650, disusun 2S (7,4 V) + holder | 2 | Rp7,000 | Rp14,000 |
 | Regulator | LM2596 step-down, diset 5 V | 1 | Rp30,000 | Rp30,000 |
 | Kapasitor | 1000 µF | 1 | Rp2,000 | Rp2,000 |
-| Sasis | Rangka 3 tingkat hasil cetak 3D (filamen: [ISI: jenis, mis. PLA]) + bracket motor | 1 set | Rp90,000 | Rp90,000 |
+| Sasis | Rangka 3 tingkat hasil cetak 3D + bracket motor | 1 set | Rp90,000 | Rp90,000 |
 | Mur | Mur Stainless Steel M3 | 40 | Rp650 | Rp26,000 |
 | Baut | Baut 12 mm | 1 pack | Rp12,000 | Rp12,000 |
 | Baut | Baut 25 mm | 10 | Rp374 | Rp3,740 |
