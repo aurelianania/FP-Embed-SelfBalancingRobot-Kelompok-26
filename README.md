@@ -175,15 +175,30 @@ targetAngle = setpoint + leanCur + trim;
 
 Grafik dibuat dari log Bluetooth (sekitar 5 sampel per detik), sehingga osilasi yang sangat cepat tidak tergambar utuh.
 
-### 6.3 Uji Performa di Lintasan
+### 6.3 Uji Keseimbangan Dasar & Uji Coba Mandiri
 
-| Percobaan | Jarak (m) | Waktu (s) | Kecepatan (m/s) | Status |
-|---|---|---|---|---|
-| 1 | [ISI] | [ISI] | [ISI] | [ISI: berhasil/jatuh] |
-| 2 | [ISI] | [ISI] | [ISI] | [ISI] |
-| 3 | [ISI] | [ISI] | [ISI] | [ISI] |
-| 4 | [ISI] | [ISI] | [ISI] | [ISI] |
-| 5 | [ISI] | [ISI] | [ISI] | [ISI] |
+**Status keseimbangan dasar**
+
+| Kemampuan | Status | Keterangan |
+|---|---|---|
+| Berdiri tanpa jatuh | Sudah mampu | Setelah menambahkan suku integral (Ki) |
+| Diam di satu titik | Belum stabil penuh | Masih bergeser maju-mundur karena tidak ada encoder |
+| Bergerak dengan kontrol ponsel | [ISI: sudah/belum] | [ISI: hasil uji maju, mundur, belok] |
+
+**Catatan uji coba mandiri**
+
+| Percobaan | Parameter (Kp / Ki / Kd) | Jarak (m) | Durasi data (s) | Rentang sudut | Status |
+|---|---|---|---|---|---|
+| 1 | ±30 / 0 / 1,2 | Tidak diukur | 22 | -16,7° s.d. 20,2° | Tidak stabil, osilasi besar |
+| 2 | 30 / 0 / 1,2 | Tidak diukur | 17 | -8,8° s.d. 38,6° | Tidak stabil, merayap |
+| 3 | 40 / 0 / 1,8 | Tidak diukur | – | – | Jatuh ke sisi negatif |
+| 4 | 40 / 0 / 1,2 | Tidak diukur | – | – | Jatuh ke sisi positif |
+| 5 | 35 / 120 / 1,2 | Tidak diukur | 29 | -4,6° s.d. 4,4° | Berdiri, masih berpindah-pindah |
+| 6 | 35 / 120 / 1,2 + trim otomatis | Tidak diukur | 45 | -4,7° s.d. 6,1° | Berdiri, pergeseran berkurang |
+
+Durasi adalah panjang rekaman log, bukan batas maksimal robot mampu berdiri.
+
+**Kesimpulan sementara:** robot sudah mampu menjaga keseimbangan dasar. Perubahan yang paling berpengaruh adalah membetulkan arah motor dan menambahkan Ki. Robot belum mampu diam presisi di satu titik.
 
 ## 7. Analisis Kendala & Evaluasi
 
