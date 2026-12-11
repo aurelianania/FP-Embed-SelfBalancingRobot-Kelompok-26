@@ -267,8 +267,5 @@ Karakter gerak satu huruf kompatibel dengan aplikasi *Arduino Bluetooth RC Car* 
 - Robot dapat dikendalikan dari ponsel melalui WiFi (web gamepad di `http://192.168.4.1`) untuk maju, mundur, dan belok, serta dapat dituning langsung saat berjalan.
 - Performa berjalan maju: [ISI: ringkasan, mis. "menempuh X m dalam Y s (Z m/s) tanpa jatuh pada N dari M percobaan"]
 
-<<<<<<< HEAD
+
 **Video demo:** https://drive.google.com/file/d/1pZUx1h7J1PZ2na-ulp-rkv0U4IxLZV0D/view?usp=drivesdk
-=======
-**Video demo:** [ISI: tautan YouTube/Drive]
->>>>>>> 76cffc42d65e623c4c266a711adbee63a55a363e
