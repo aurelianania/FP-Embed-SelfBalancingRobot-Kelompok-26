@@ -31,16 +31,19 @@ Robot dua roda adalah sistem *inverted pendulum*: pusat massanya berada di atas 
  
 | Komponen | Spesifikasi | Jumlah | Harga satuan (Rp) | Subtotal (Rp) |
 |---|---|---|---|---|
-| Mikrokontroler | ESP32 NodeMCU-32S (38 pin) + adapter terminal | 1 | [ISI] | [ISI] |
-| Sensor IMU | MPU6500 (I2C) | 1 | [ISI] | [ISI] |
-| Motor driver | L293D mini dual H-bridge | 1 | [ISI] | [ISI] |
+| Mikrokontroler | ESP32 NodeMCU-32S (38 pin) + adapter terminal | 1 | Rp75,000 | Rp75,000 |
+| Adapter terminal esp | [ISI] | 1 | Rp19,850 | Rp19,850 |
+| Sensor IMU | MPU6500 (I2C) | 1 | Rp32,000 | Rp32,000 |
+| Motor driver | L293D mini dual H-bridge | 1 | Rp28,500 | Rp28,500 |
 | Motor DC | TT gearmotor 1:48 | 2 | [ISI] | [ISI] |
 | Roda | Diameter 65 mm | 2 | [ISI] | [ISI] |
-| Baterai | 18650, disusun 2S (7,4 V) + holder | 2 | [ISI] | [ISI] |
-| Regulator | LM2596 step-down, diset 5 V | 1 | [ISI] | [ISI] |
-| Kapasitor | 1000 µF | 1 | [ISI] | [ISI] |
-| Sasis | Rangka 3 tingkat hasil cetak 3D (filamen: [ISI: jenis, mis. PLA]) + bracket motor | 1 set | [ISI] | [ISI] |
-| Lain-lain | Kabel, zip tie, baut, spacer | – | [ISI] | [ISI] |
+| Baterai | 18650, disusun 2S (7,4 V) + holder | 2 | Rp7,000 | Rp14,000 |
+| Regulator | LM2596 step-down, diset 5 V | 1 | Rp30,000 | Rp30,000 |
+| Kapasitor | 1000 µF | 1 | Rp2,000 | Rp2,000 |
+| Sasis | Rangka 3 tingkat hasil cetak 3D (filamen: [ISI: jenis, mis. PLA]) + bracket motor | 1 set | Rp90,000 | Rp90,000 |
+| Mur | Mur Stainless Steel M3 | 40 | Rp650 | Rp26,000 |
+| Baut | Baut 12mm | 1 pack | Rp12,000 | Rp12,000 |
+| Baut | Baut 25mm | 10 | Rp374 | Rp3,740 |
 | **Total biaya riil** | | | | **[ISI]** |
  
 ## 4. Arsitektur Sistem & Wiring Diagram
