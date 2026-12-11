@@ -7,9 +7,9 @@
 
 | No | Nama Lengkap | NRP |
 |---|---|---|
-| 1 | Anisa Hasna | [ISI] |
-| 2 | [ISI] | [ISI] |
-| 3 | [ISI] | [ISI] |
+| 1 | Nania Aurelia Dewi Cahyani | 5024241059 |
+| 2 | Anisa Hasna Mufida | 5024241071 |
+| 3 | Vinsen Dwi Putra | 5024241094 |
 
 ## 2. Latar Belakang & Tujuan
 
