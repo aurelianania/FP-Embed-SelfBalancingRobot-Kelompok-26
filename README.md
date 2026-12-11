@@ -158,48 +158,27 @@ targetAngle = setpoint + leanCur + trim;
 
 ## 6. Hasil Pengujian & Data Eksperimen
 
-### 6.1 Sudut Raw vs Filtered
-
-[ISI: sisipkan gambar `assets/raw_vs_filtered.png` dari Serial Plotter]
-
-### 6.2 Respon Sudut Saat Menyeimbangkan
-
-![Respon sudut sebelum dan sesudah tuning](assets/respon_sudut.png)
-
-![Sudut dan output motor setelah tuning](assets/sudut_vs_output.png)
-
-| Data log | Durasi | Rentang sudut | RMS sudut |
-|---|---|---|---|
-| Sebelum (tanpa Ki) | 22 s | -16,7° s.d. 20,2° | 6,0° |
-| Sesudah tuning | 29 s | -4,6° s.d. 4,4° | 1,6° |
-
-Grafik dibuat dari log Bluetooth (sekitar 5 sampel per detik), sehingga osilasi yang sangat cepat tidak tergambar utuh.
-
-### 6.3 Uji Keseimbangan Dasar & Uji Coba Mandiri
-
-**Status keseimbangan dasar**
-
-| Kemampuan | Status | Keterangan |
-|---|---|---|
-| Berdiri tanpa jatuh | Sudah mampu | Setelah menambahkan suku integral (Ki) |
-| Diam di satu titik | Belum stabil penuh | Masih bergeser maju-mundur karena tidak ada encoder |
-| Bergerak dengan kontrol ponsel | [ISI: sudah/belum] | [ISI: hasil uji maju, mundur, belok] |
-
-**Catatan uji coba mandiri**
-
-| Percobaan | Parameter (Kp / Ki / Kd) | Jarak (m) | Durasi data (s) | Rentang sudut | Status |
+### 6.1 Uji Performa
+ 
+| Percobaan | Parameter (Kp / Ki / Kd / setpoint) | Jarak (m) | Waktu (s) | Status | Catatan |
 |---|---|---|---|---|---|
-| 1 | ±30 / 0 / 1,2 | Tidak diukur | 22 | -16,7° s.d. 20,2° | Tidak stabil, osilasi besar |
-| 2 | 30 / 0 / 1,2 | Tidak diukur | 17 | -8,8° s.d. 38,6° | Tidak stabil, merayap |
-| 3 | 40 / 0 / 1,8 | Tidak diukur | – | – | Jatuh ke sisi negatif |
-| 4 | 40 / 0 / 1,2 | Tidak diukur | – | – | Jatuh ke sisi positif |
-| 5 | 35 / 120 / 1,2 | Tidak diukur | 29 | -4,6° s.d. 4,4° | Berdiri, masih berpindah-pindah |
-| 6 | 35 / 120 / 1,2 + trim otomatis | Tidak diukur | 45 | -4,7° s.d. 6,1° | Berdiri, pergeseran berkurang |
-
-Durasi adalah panjang rekaman log, bukan batas maksimal robot mampu berdiri.
-
-**Kesimpulan sementara:** robot sudah mampu menjaga keseimbangan dasar. Perubahan yang paling berpengaruh adalah membetulkan arah motor dan menambahkan Ki. Robot belum mampu diam presisi di satu titik.
-
+| 1 | 15 / 0 / 0 / 0 | – | – | Tidak stabil | Motor terlalu aktif, tidak ada peredaman |
+| 2 | 30 / 0 / 1,2 / 0 | – | – | Jatuh | Ngeluyur lalu jatuh |
+| 3 | 40 / 0 / 1,8 / 1,0 | – | – | Jatuh | Jatuh ke sisi sudut negatif |
+| 4 | 40 / 0 / 1,2 / -0,15 | – | – | Jatuh | Jatuh ke sisi sudut positif |
+| 5 | 35 / 120 / 1,2 / -0,1 | – | – | Berhasil berdiri | Tidak jatuh, tetapi masih berpindah-pindah |
+| 6 | 35 / 120 / 1,2 / -0,1 + trim otomatis 0,6 | – | – | Berhasil berdiri | Lebih jarang berpindah, belum diam sempurna |
+| 7 (lintasan) | [ISI] | [ISI] | [ISI] | [ISI: berhasil/jatuh] | [ISI] |
+| 8 (lintasan) | [ISI] | [ISI] | [ISI] | [ISI] | [ISI] |
+| 9 (lintasan) | [ISI] | [ISI] | [ISI] | [ISI] | [ISI] |
+ 
+Tanda "–" berarti tidak diukur, karena percobaan 1–6 adalah uji keseimbangan di tempat.
+ 
+**Hasil keseimbangan dasar:**
+- **Berdiri:** sudah mampu berdiri tanpa jatuh.
+- **Diam di tempat:** belum sempurna, robot masih merayap maju-mundur karena tidak memakai encoder.
+- **Bergerak:** [ISI: sudah/belum stabil saat maju, mundur, dan belok]
+ 
 ## 7. Analisis Kendala & Evaluasi
 
 | Kendala | Penyebab | Solusi |
