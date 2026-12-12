@@ -244,18 +244,14 @@ Karakter gerak satu huruf kompatibel dengan aplikasi *Arduino Bluetooth RC Car* 
 | Kendala | Penyebab | Solusi |
 |---|---|---|
 | Robot berosilasi dan overshoot | Kd = 0, tidak ada peredaman | Menambah suku D dari gyro (Kd = 1,0 meredam getaran sekitar 10 Hz tanpa membuat robot berayun) |
-| Robot selalu jatuh walau PID diubah | Arah motor terbalik | Membalik arah motor di kode (`MOTOR_L_DIR`, `MOTOR_R_DIR` = -1) |
-| Roda terlambat bergerak saat miring kecil (*deadzone* motor) | Motor TT tidak berputar pada PWM kecil; *breakaway* nyata 120/135 (kiri) dan 125/130 (kanan) | Deadzone dinaikkan 40 → 65 → 110, dipisah kiri/kanan (`dzL`, `dzR`), perintah dipetakan ke rentang deadzone..255 dengan zona halus 0–10 PWM |
 | Roda kalah cepat dengan jatuhnya badan | Koreksi PD saja kurang kuat; motor TT terbatas | Menambah suku Ki dengan batas integral, lalu peredam kecepatan `Kv` |
 | Robot melaju menjauh lalu jatuh, serta merayap saat diam | Tanpa encoder, kecepatan roda tidak diketahui | Estimator kecepatan `vhat` dari model motor, peredam `Kv`/`kvDrive`, auto-trim `kt` (±1°), *speed governor* saat berjalan |
 | Umpan balik positif saat deadzone tinggi | Rem dari `kSpeed` (proxy kecepatan dari output) ikut memperkuat osilasi | `kSpeed` dan `kTrim` dimatikan (0) |
 | Getaran motor mengganggu sudut dari akselerometer | Akselerometer sensitif terhadap getaran dan percepatan mendadak | `ALPHA` dinaikkan 0,98 → 0,995, filter internal MPU ±41 Hz, dan *accel-gated* filter yang menolak lonjakan sudut palsu saat tabrakan atau pengereman |
-| Robot berputar pada satu roda saat diam | Selisih karakteristik motor kiri dan kanan | Pengunci arah gyro-Z (`yawKp`) dan deadzone terpisah |
 | Jitter loop kontrol akibat WiFi dan Bluetooth | Dua radio aktif membebani ESP32 | Bluetooth dimatikan, hanya WiFi AP; `controlTask` dipasang di Core 1 prioritas 5, `dt` dihitung dari waktu nyata |
 | Posisi IMU di tepi | Diduga memengaruhi pembacaan sudut | IMU dipindah ke tengah |
 | Titik berat (CoG) cukup tinggi | Estimasi CAD: pusat massa sekitar 68 mm di atas as roda, massa total sekitar 425 g | Rangka 3 tingkat; loop kontrol 200 Hz agar cukup cepat terhadap laju jatuh (sekitar 12 rad/s) |
 | Tegangan efektif motor turun | Drop L293D sekitar 2,6 V dan tegangan baterai 2S yang menurun | Drop L293D dimasukkan ke model estimator (tegangan efektif 4,8 V) |
-| L293D panas bila motor stall/osilasi lama | Batas arus sekitar 600 mA per kanal kontinyu, tanpa heatsink | Motor mati otomatis bila miring melebihi 40°; hindari osilasi berkepanjangan |
 
 **Evaluasi:** pada sudut besar, output PWM sering mencapai batas 255, sehingga kemampuan pemulihan dibatasi oleh motor dan catu daya. Estimator kecepatan berbasis model hanya perkiraan, sehingga robot belum bisa diam presisi di satu titik. Pengembangan berikutnya: motor ber-encoder untuk kontrol posisi dan kecepatan, serta driver motor dengan drop tegangan lebih kecil (MOSFET).
 
