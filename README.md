@@ -24,8 +24,8 @@ Robot dua roda adalah sistem *inverted pendulum*: pusat massanya berada di atas 
 
 | Besaran | Target | Capaian |
 |---|---|---|
-| Jarak tempuh maju tanpa jatuh | [target (m)] | [jarak terjauh] |
-| Kecepatan rata-rata maju | [target (m/s)] | [kecepatan rata-rata (m/s)] |
+| Jarak tempuh maju tanpa jatuh | 3 m | 2 m |
+| Kecepatan rata-rata maju | 15 cm/detik | 15 cm/detik |
 
 ## 3. Spesifikasi Hardware & Bill of Materials
 
